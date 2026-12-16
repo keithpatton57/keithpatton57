@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Review input: 8 evenly spaced frames from a finished clip as one contact sheet (first frame included).
+# Usage: tools/review_sheet media/edits/clip.mp4  -> media/edits/clip_review.png
+f="$1"; d=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f"); out="${f%.*}_review.png"
+nice -n 19 ffmpeg -y -loglevel error -i "$f" -vf "fps=8/$d,scale=270:480,tile=4x2:padding=6:color=white" -frames:v 1 "$out" && echo "$out"
